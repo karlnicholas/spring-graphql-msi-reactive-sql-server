@@ -105,7 +105,7 @@ curl -X POST https://<your-deployed-host>/graphql -H "Content-Type: application/
 
 ## Performance observability & Azure Monitor
 
-`MsiR2dbcConfiguration` registers `R2dbcPerformanceMonitor` on `TdsLibOptions.PERFORMANCE_LOG_CALLBACK` (added in `r2dbc-mssql` `1.0.9-SNAPSHOT`, modeled on Microsoft JDBC's `PerformanceLogCallback` with zero external observability dependencies in the driver). Each completed TDS phase is published to Spring Boot's Micrometer `MeterRegistry` and summarized at `/diagnostics/performance`:
+`MsiR2dbcConfiguration` registers `R2dbcPerformanceMonitor` on `TdsLibOptions.PERFORMANCE_LOG_CALLBACK` (added in `r2dbc-mssql` `1.0.9`, modeled on Microsoft JDBC's `PerformanceLogCallback` with zero external observability dependencies in the driver). Each completed TDS phase is published to Spring Boot's Micrometer `MeterRegistry` and summarized at `/diagnostics/performance`:
 
 | Driver activity | Micrometer metric | What it measures |
 | --- | --- | --- |
@@ -154,7 +154,7 @@ spring.r2dbc.url=r2dbc:mssql://${AZURE_SQL_HOST:localhost}:1433/${AZURE_SQL_DATA
 
 `MsiR2dbcConfiguration` wires `TdsLibOptions.PERFORMANCE_LOG_CALLBACK` (`R2dbcPerformanceMonitor`) and optionally sets `TdsLibOptions.MSI_CLIENT_ID` when `AZURE_MSI_CLIENT_ID` is non-blank. System-assigned Managed Identity needs no credentials at all.
 
-This project targets `org.mssqllib.r2dbc.mssql:r2dbc-mssql:1.0.9-SNAPSHOT` (install from `R2dbcMssql` via `mvn install` until `1.0.9` is published).
+This project targets `org.mssqllib.r2dbc.mssql:r2dbc-mssql:1.0.9`.
 
 Keep `io.r2dbc:r2dbc-mssql` off this classpath. `reactor-core` is excluded from `r2dbc-mssql` so Spring Boot's Reactor BOM wins.
 
