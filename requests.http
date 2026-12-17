@@ -1,0 +1,51 @@
+# IntelliJ HTTP Client samples. Replace @host with your deployed Azure URL.
+@host = https://your-deployed-host
+
+### Diagnostics: Managed Identity host environment
+GET {{host}}/diagnostics/env
+
+### Diagnostics: Authenticated SQL principal & SPID
+GET {{host}}/diagnostics/db
+
+### Diagnostics: R2DBC pool metrics
+GET {{host}}/diagnostics/pool
+
+### Actuator health
+GET {{host}}/actuator/health
+
+### Printed GraphQL schema
+GET {{host}}/graphql/schema
+
+### Authors and their books
+POST {{host}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { authors { id firstName lastName books { title publishedYear } } }"
+}
+
+### One book, with author and reviews
+POST {{host}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query ($id: ID!) { book(id: $id) { title author { lastName } reviews { reviewer rating comment } } }",
+  "variables": { "id": "1" }
+}
+
+### Books whose title contains a word
+POST {{host}}/graphql
+Content-Type: application/json
+
+{
+  "query": "query { books(titleContains: \"earthsea\") { id title } }"
+}
+
+### Create an author
+POST {{host}}/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation ($input: AuthorInput!) { createAuthor(input: $input) { id firstName lastName } }",
+  "variables": { "input": { "firstName": "Ada", "lastName": "Lovelace" } }
+}

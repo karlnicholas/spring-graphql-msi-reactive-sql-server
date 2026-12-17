@@ -1,0 +1,85 @@
+"""
+A library catalog backed by Azure SQL Database with Managed Identity.
+
+Query reads. Mutation creates, replaces, and deletes. Subscription streams reviews
+created in this process after the client connects.
+"""
+type Query {
+    authors: [Author!]!
+    author(id: ID!): Author
+    "authorId and titleContains are optional. titleContains is a case-insensitive substring match."
+    books(authorId: ID, titleContains: String): [Book!]!
+    book(id: ID!): Book
+}
+
+type Mutation {
+    "Creates an author. The response includes the new id."
+    createAuthor(input: AuthorInput!): Author
+    "Replaces firstName and lastName."
+    updateAuthor(id: ID!, input: AuthorInput!): Author
+    "Fails when the author still has books. Delete those books first."
+    deleteAuthor(id: ID!): Boolean
+
+    createBook(input: BookInput!): Book
+    "Replaces every field in BookInput, including a null isbn."
+    updateBook(id: ID!, input: BookInput!): Book
+    "Deletes the book and, through the foreign key, its reviews."
+    deleteBook(id: ID!): Boolean
+
+    "Stores a review and publishes it on reviewAdded."
+    createReview(input: ReviewInput!): Review
+    deleteReview(id: ID!): Boolean
+}
+
+type Subscription {
+    """
+    Reviews created after this subscription starts.
+    Omit bookId to receive every new review. This stream lives in memory in one server process.
+    """
+    reviewAdded(bookId: ID): Review!
+}
+
+type Author {
+    id: ID!
+    firstName: String!
+    lastName: String!
+    books: [Book!]!
+}
+
+type Book {
+    id: ID!
+    title: String!
+    isbn: String
+    publishedYear: Int!
+    author: Author!
+    reviews: [Review!]!
+}
+
+type Review {
+    id: ID!
+    reviewer: String!
+    rating: Int!
+    comment: String!
+    "UTC time with no offset, from a DATETIME2(0) column. Example: 2026-01-15T15:00:00"
+    createdAt: String!
+    book: Book!
+}
+
+input AuthorInput {
+    firstName: String!
+    lastName: String!
+}
+
+input BookInput {
+    title: String!
+    isbn: String
+    publishedYear: Int!
+    authorId: ID!
+}
+
+input ReviewInput {
+    bookId: ID!
+    reviewer: String!
+    rating: Int!
+    comment: String!
+}
