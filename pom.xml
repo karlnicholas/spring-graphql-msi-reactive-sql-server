@@ -43,7 +43,7 @@
 		<dependency>
 			<groupId>org.mssqllib.r2dbc.mssql</groupId>
 			<artifactId>r2dbc-mssql</artifactId>
-			<version>1.0.9</version>
+			<version>1.1.0</version>
 			<exclusions>
 				<!-- Boot's Reactor BOM wins. The driver is built against Reactor 3.8.7. -->
 				<exclusion>

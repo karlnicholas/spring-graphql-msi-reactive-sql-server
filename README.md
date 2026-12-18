@@ -114,6 +114,7 @@ curl -X POST https://<your-deployed-host>/graphql -H "Content-Type: application/
 | `TLS_HANDSHAKE` | `r2dbc.mssql.tls.handshake` | TLS handshake duration |
 | `LOGIN` | `r2dbc.mssql.login` | TDS `LOGIN7` + `FEDAUTH` exchange |
 | `TOKEN_ACQUISITION` | `r2dbc.mssql.token.acquisition` | Managed Identity token fetch from `IDENTITY_ENDPOINT` / IMDS |
+| `STATEMENT_QUEUED` | `r2dbc.mssql.statement.queued` | Logical statement, batch, cursor, or transaction command queued for execution (`durationNanos = 0`, paired 1:1 with `STATEMENT_EXECUTE`) |
 | `STATEMENT_REQUEST_BUILD` | `r2dbc.mssql.statement.request.build` | Client-side TDS packet encoding |
 | `STATEMENT_FIRST_SERVER_RESPONSE` | `r2dbc.mssql.statement.first.server.response` | Wire time to first response packet from Azure SQL (TTFB) |
 | `STATEMENT_EXECUTE` | `r2dbc.mssql.statement.execute` | Total reactive statement/transaction execution duration |
